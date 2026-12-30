@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sathwik.S — Cinematic Video Editor | After Effects &amp; 4K Zoom Edits</title>
+  <meta
+    name="description"
+    content="Portfolio of Sathwik.S (@sathwiksikha) — Adobe After Effects video editor specializing in smooth zoom transitions, beat-sync cuts, film-style color correction, and 4K Ultra HD edits."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle cinematic film grain overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--top" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--mid" aria-hidden="true"></div>
+
+  <!-- Custom interactive cursor (desktop only) -->
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <div class="cursor-pill" id="cursorPill" aria-hidden="true">WATCH</div>
+
+  <!-- Header -->
+  <header class="site-header" id="top">
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Sathwik.S Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">SATHWIK<span class="accent">.S</span></span>
+      </a>
+
+      <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
+        <a href="#work">Selected Edits</a>
+        <a href="#craft">Craft &amp; CC</a>
+        <a href="#process">Process</a>
+        <a href="#about">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <a
+          href="https://www.fiverr.com/sathwiksikha/edit-aesthetic-4k-movie-zoom-edits"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--primary btn--sm"
+        >
+          Hire on Fiverr
+          <span aria-hidden="true">↗</span>
+        </a>
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="siteNav"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>@sathwiksikha · Adobe After Effects</span>
+          </div>
+
+          <h1 class="hero-title">
+            Smooth Cinematic
+            <span class="hero-title--accent">Zoom Edits</span>
+            in 4K Ultra HD.
+          </h1>
+
+          <p class="hero-subtitle">
+            I craft sharp, aesthetic, movie-style edits with shake-free Zoom In / Zoom Out
+            transitions, clean motion keyframing, film-grade color correction, and tight
+            beat-sync cuts.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#work" class="btn btn--primary">
+              Watch Selected Edits
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a
+              href="https://www.fiverr.com/sathwiksikha/edit-aesthetic-4k-movie-zoom-edits"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--ghost"
+            >
+              View Gig &amp; Pricing
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-frame reveal" aria-label="Showreel preview frame">
+          <div class="cinema-frame" id="heroFrame">
+            <div class="cinema-bars cinema-bars--top">
+              <span class="mono-tag">FEATURED · SPIDEY 4K MONTAGE</span>
+              <span class="mono-tag">3840 × 2160 · 60 FPS</span>
+            </div>
+            <div class="cinema-viewport">
+              <video
+                class="cinema-video"
+                id="heroVideo"
+                muted
+                loop
+                playsinline
+                preload="auto"
+              >
+                <source src="assets/edit-1.mp4" type="video/mp4" />
+              </video>
+              <div class="cinema-placeholder" id="heroPlaceholder">
+                <div class="lens-ring lens-ring--outer"></div>
+                <div class="lens-ring lens-ring--inner"></div>
+                <div class="crosshair crosshair--h"></div>
+                <div class="crosshair crosshair--v"></div>
+                <p class="placeholder-label">LOADING SHOWREEL</p>
+                <p class="placeholder-sub"><code>assets/edit-1.mp4</code></p>
+              </div>
+              <div class="hero-controls" aria-label="Showreel controls">
+                <button class="mini-ctrl" id="heroPlayBtn" type="button" aria-label="Pause or play showreel">
+                  ❚❚
+                </button>
+                <button class="mini-ctrl" id="heroMuteBtn" type="button" aria-label="Unmute or mute showreel">
+                  🔇
+                </button>
+                <span class="mini-time" id="heroTime">00:00</span>
+              </div>
+              <div class="hero-progress-track" aria-hidden="true">
+                <div class="hero-progress-fill" id="heroProgressFill"></div>
+              </div>
+            </div>
+            <div class="cinema-bars cinema-bars--bottom">
+              <span class="mono-tag">AE · SMOOTH ZOOM &amp; PARTICLES</span>
+              <span class="mono-tag">FILM CC + GRAIN</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Spec strip -->
+      <div class="container">
+        <div class="spec-strip reveal">
+          <div class="spec-item">
+            <span class="spec-value">After Effects</span>
+            <span class="spec-label">Primary Editing Suite</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-value">4K UHD</span>
+            <span class="spec-label">Crisp Master Delivery</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-value">3 Days</span>
+            <span class="spec-label">Avg. Gig Turnaround</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-value">16:9 / 9:16</span>
+            <span class="spec-label">Landscape &amp; Reels</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected 3 Edits -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-kicker">01 / PORTFOLIO SHOWCASE</p>
+            <h2 class="section-title">Selected Edits</h2>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filter portfolio edits">
+            <button class="filter-btn is-active" type="button" data-filter="all" role="tab" aria-selected="true">
+              All (3)
+            </button>
+            <button class="filter-btn" type="button" data-filter="zoom" role="tab" aria-selected="false">
+              Zoom Edits
+            </button>
+            <button class="filter-btn" type="button" data-filter="reels" role="tab" aria-selected="false">
+              Beat Sync
+            </button>
+            <button class="filter-btn" type="button" data-filter="color" role="tab" aria-selected="false">
+              Color &amp; Mood
+            </button>
+          </div>
+        </div>
+
+        <div class="edits-grid">
+          <!-- Edit 01: Spidey 1.mp4 -->
+          <article class="edit-card reveal" data-category="zoom color">
+            <button
+              class="edit-media"
+              type="button"
+              data-video="assets/edit-1.mp4"
+              data-title="01 — Cinematic Movie-Style Montage (Spidey 4K)"
+              data-meta="16:9 · 25s · 60 FPS · Mastered in 4K (3840×2160) in Adobe After Effects"
+              aria-label="Open video preview for Cinematic Movie-Style Montage"
+            >
+              <video class="edit-video" muted loop playsinline preload="metadata">
+                <source src="assets/edit-1.mp4" type="video/mp4" />
+              </video>
+              <div class="edit-poster edit-poster--one">
+                <span class="poster-index">01</span>
+                <span class="poster-file">Spidey 1 · 4K Master</span>
+                <span class="poster-hint">25s · 60 FPS</span>
+              </div>
+              <span class="play-badge" aria-hidden="true">▶</span>
+              <span class="format-badge">4K · 16:9</span>
+            </button>
+            <div class="edit-body">
+              <div class="edit-tags">
+                <span>Movie-Style</span>
+                <span>Film CC</span>
+                <span>4K · 60fps</span>
+              </div>
+              <h3 class="edit-title">Cinematic Movie-Style Montage (4K)</h3>
+              <p class="edit-desc">
+                Warm, emotional narrative cut with moody high-contrast color correction, subtle
+                dust/particle atmosphere, and smooth transition pacing mastered in 4K UHD.
+              </p>
+            </div>
+          </article>
+
+          <!-- Edit 02: 18.mp4 -->
+          <article class="edit-card reveal" data-category="reels zoom">
+            <button
+              class="edit-media"
+              type="button"
+              data-video="assets/edit-2.mp4"
+              data-title="02 — AE Timeline Reveal &amp; Sports Hype Edit (#18)"
+              data-meta="16:9 · 22s · 60 FPS · Beat-Sync Cuts, Kinetic Typography &amp; Glow Particles"
+              aria-label="Open video preview for AE Timeline Reveal and Sports Hype Edit"
+            >
+              <video class="edit-video" muted loop playsinline preload="metadata">
+                <source src="assets/edit-2.mp4" type="video/mp4" />
+              </video>
+              <div class="edit-poster edit-poster--two">
+                <span class="poster-index">02</span>
+                <span class="poster-file">Edit #18 · Hype Drop</span>
+                <span class="poster-hint">22s · 60 FPS</span>
+              </div>
+              <span class="play-badge" aria-hidden="true">▶</span>
+              <span class="format-badge">1080p · 60fps</span>
+            </button>
+            <div class="edit-body">
+              <div class="edit-tags">
+                <span>Beat Sync</span>
+                <span>Typography</span>
+                <span>Sports Hype</span>
+              </div>
+              <h3 class="edit-title">AE Workflow Reveal &amp; Sports Hype Edit</h3>
+              <p class="edit-desc">
+                Opens on the live After Effects timeline before dropping into a sharp beat-synced
+                Virat Kohli #18 montage with bold kinetic text, ember particles, and punchy CC.
+              </p>
+            </div>
+          </article>
+
+          <!-- Edit 03: Comp 2.mp4 -->
+          <article class="edit-card reveal" data-category="reels color">
+            <button
+              class="edit-media"
+              type="button"
+              data-video="assets/edit-3.mp4"
+              data-title="03 — Vertical Aesthetic Reel Edit (9:16)"
+              data-meta="9:16 · 25s · 30 FPS · 1080×1920 · Vertical Framing, Moody CC &amp; Glow Transitions"
+              aria-label="Open video preview for Vertical Aesthetic Reel Edit"
+            >
+              <video class="edit-video edit-video--portrait" muted loop playsinline preload="metadata">
+                <source src="assets/edit-3.mp4" type="video/mp4" />
+              </video>
+              <div class="edit-poster edit-poster--three">
+                <span class="poster-index">03</span>
+                <span class="poster-file">Comp 2 · Vertical Reel</span>
+                <span class="poster-hint">25s · 9:16</span>
+              </div>
+              <span class="play-badge" aria-hidden="true">▶</span>
+              <span class="format-badge">9:16 · REEL</span>
+            </button>
+            <div class="edit-body">
+              <div class="edit-tags">
+                <span>9:16 Vertical</span>
+                <span>Reels / Shorts</span>
+                <span>Mood CC</span>
+              </div>
+              <h3 class="edit-title">Vertical Aesthetic Reel Edit (9:16)</h3>
+              <p class="edit-desc">
+                Short-form vertical showcase built for Reels, Shorts, and TikTok featuring soft
+                vignette framing, atmospheric glow transitions, and rich cinematic color tones.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <p class="slot-note reveal">
+          Click any card to watch in full quality with sound. Web previews are optimized for fast
+          playback while original masters render up to <strong>4K (3840×2160) at 60 FPS</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Craft & Interactive CC Slider -->
+    <section class="section section--alt" id="craft">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-kicker">02 / SIGNATURE CRAFT</p>
+            <h2 class="section-title">What Goes Into Every Edit</h2>
+          </div>
+          <p class="section-lead">
+            Drag the slider below to compare a flat, ungraded look against the film-style contrast,
+            balanced highlights, and light grain applied in my workflow.
+          </p>
+        </div>
+
+        <!-- Interactive Before / After CC Comparison -->
+        <div class="cc-card reveal">
+          <div class="cc-slider" id="ccSlider" style="--split: 52%;">
+            <!-- Graded (After) Base Layer -->
+            <div class="cc-layer cc-layer--after" aria-hidden="true">
+              <div class="cc-scene cc-scene--graded">
+                <div class="cc-sun"></div>
+                <div class="cc-mountain cc-mountain--back"></div>
+                <div class="cc-mountain cc-mountain--front"></div>
+                <div class="cc-road"></div>
+                <div class="cc-grain"></div>
+              </div>
+            </div>
+
+            <!-- Flat (Before) Clipped Layer -->
+            <div class="cc-layer cc-layer--before" aria-hidden="true">
+              <div class="cc-scene cc-scene--raw">
+                <div class="cc-sun"></div>
+                <div class="cc-mountain cc-mountain--back"></div>
+                <div class="cc-mountain cc-mountain--front"></div>
+                <div class="cc-road"></div>
+              </div>
+            </div>
+
+            <span class="cc-label cc-label--before">RAW / FLAT</span>
+            <span class="cc-label cc-label--after">GRADED + FILM GRAIN</span>
+
+            <div class="cc-divider" aria-hidden="true">
+              <span class="cc-knob">↔</span>
+            </div>
+
+            <input
+              type="range"
+              min="5"
+              max="95"
+              value="52"
+              id="ccRange"
+              class="cc-range"
+              aria-label="Compare raw flat footage and graded cinematic look"
+            />
+          </div>
+          <div class="cc-caption">
+            <div class="cc-presets" role="group" aria-label="Switch color grade preset">
+              <button class="cc-preset-btn is-active" type="button" data-grade="warm">Film Warm</button>
+              <button class="cc-preset-btn" type="button" data-grade="teal">Moody Teal</button>
+              <button class="cc-preset-btn" type="button" data-grade="cinema">High Contrast</button>
+              <button class="cc-preset-btn" type="button" data-grade="vintage">Soft Vintage</button>
+            </div>
+            <span class="mono-tag">LIVE CC PRESET SWITCHER</span>
+          </div>
+        </div>
+
+        <!-- 6 Capabilities from Fiverr Bio -->
+        <div class="skills-grid">
+          <div class="skill-card reveal">
+            <span class="skill-num">01</span>
+            <h3>Smooth Zoom Transitions</h3>
+            <p>Clean Zoom In / Zoom Out motion with zero shakiness and custom curve easing.</p>
+          </div>
+          <div class="skill-card reveal">
+            <span class="skill-num">02</span>
+            <h3>Clean Motion Keyframing</h3>
+            <p>Intentional camera movement and direction-matched cuts that flow naturally.</p>
+          </div>
+          <div class="skill-card reveal">
+            <span class="skill-num">03</span>
+            <h3>Professional Color Correction</h3>
+            <p>Balanced exposure, natural tones, and cohesive look matching across every clip.</p>
+          </div>
+          <div class="skill-card reveal">
+            <span class="skill-num">04</span>
+            <h3>Film-Style Contrast &amp; Highlights</h3>
+            <p>Rich cinematic blacks, controlled highlight roll-off, and refined mood shaping.</p>
+          </div>
+          <div class="skill-card reveal">
+            <span class="skill-num">05</span>
+            <h3>Light Grain &amp; Depth Look</h3>
+            <p>Subtle analog texture and depth separation that replaces sterile digital sharpness.</p>
+          </div>
+          <div class="skill-card reveal">
+            <span class="skill-num">06</span>
+            <h3>Perfect Beat Sync &amp; 4K Output</h3>
+            <p>Frame-accurate cuts timed to your audio track, mastered up to 4K Ultra HD.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-kicker">03 / WORKFLOW</p>
+            <h2 class="section-title">Simple 3-Step Delivery</h2>
+          </div>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-step reveal">
+            <span class="process-num">01</span>
+            <h3>Share Your Clips &amp; Music</h3>
+            <p>Send your footage, preferred track, aspect ratio (16:9 or 9:16), and any style reference on Fiverr.</p>
+          </div>
+          <div class="process-step reveal">
+            <span class="process-num">02</span>
+            <h3>After Effects Edit &amp; CC Pass</h3>
+            <p>I cut to the beat, build smooth zoom keyframes, apply film-style color correction, and add subtle grain.</p>
+          </div>
+          <div class="process-step reveal">
+            <span class="process-num">03</span>
+            <h3>4K Ultra HD Delivery</h3>
+            <p>Receive a crisp, ready-to-upload master on an average 3-day turnaround—built for impact.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section section--alt" id="about">
+      <div class="container about-grid">
+        <div class="about-copy reveal">
+          <p class="section-kicker">04 / ABOUT</p>
+          <h2 class="section-title">Sathwik.S</h2>
+          <p>
+            Hi! I'm a freelance video editor working in Adobe After Effects, focused on clean,
+            smooth Zoom In / Zoom Out cinematic edits. Every project is built for sharp pacing,
+            emotional tone, and satisfying motion—never shaky presets.
+          </p>
+          <p>
+            Whether you need a vertical Reel/Short that hooks viewers immediately or a crisp 4K
+            movie-style montage, let's turn your raw footage into something cohesive and memorable.
+          </p>
+        </div>
+
+        <dl class="about-meta reveal">
+          <div class="meta-row">
+            <dt>Fiverr Handle</dt>
+            <dd>@sathwiksikha</dd>
+          </div>
+          <div class="meta-row">
+            <dt>Location</dt>
+            <dd>India</dd>
+          </div>
+          <div class="meta-row">
+            <dt>Language</dt>
+            <dd>English</dd>
+          </div>
+          <div class="meta-row">
+            <dt>Software</dt>
+            <dd>Adobe After Effects</dd>
+          </div>
+          <div class="meta-row">
+            <dt>Education</dt>
+            <dd>B.Tech, Aditya University (2025)</dd>
+          </div>
+          <div class="meta-row">
+            <dt>Custom Orders</dt>
+            <dd class="status-open">Open on Fiverr</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-box reveal">
+          <p class="section-kicker">LET'S EDIT SOMETHING GREAT</p>
+          <h2 class="cta-title">Ready for clean, cinematic zoom edits?</h2>
+          <p class="cta-subtitle">
+            Order directly through Fiverr or message me with your clips and music for a custom offer.
+          </p>
+          <div class="cta-actions">
+            <a
+              href="https://www.fiverr.com/sathwiksikha/edit-aesthetic-4k-movie-zoom-edits"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--primary"
+            >
+              Start an Order on Fiverr
+              <span aria-hidden="true">↗</span>
+            </a>
+            <button type="button" class="btn btn--ghost" id="copyHandleBtn">
+              Copy @sathwiksikha
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Sathwik.S · Video Editing Portfolio</span>
+      <a
+        href="https://www.fiverr.com/sathwiksikha"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        fiverr.com/sathwiksikha ↗
+      </a>
+    </div>
+  </footer>
+
+  <!-- Video Lightbox Modal -->
+  <div class="modal" id="videoModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <h3 id="modalTitle">Edit Preview</h3>
+          <p id="modalMeta"></p>
+        </div>
+        <button class="modal-close" id="modalClose" type="button" aria-label="Close preview">✕</button>
+      </div>
+      <div class="modal-body">
+        <video id="modalVideo" controls playsinline></video>
+        <div class="modal-empty" id="modalEmpty" hidden>
+          <p class="placeholder-label">NO VIDEO FILE FOUND YET</p>
+          <p class="placeholder-sub">
+            Drop your exported MP4 into <code id="modalExpectedPath">assets/edit-1.mp4</code> and
+            refresh this page to play it in full quality.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
