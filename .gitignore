@@ -1,0 +1,6 @@
+# Ignore oversized raw source videos (GitHub has a 100 MB file limit)
+assets/raw/
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
