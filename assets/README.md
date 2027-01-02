@@ -1,14 +1,18 @@
-# Drop Your 3 Best Edits Here
+# Portfolio videos
 
-Name your three exported `.mp4` files like this inside the `assets/` folder:
+Each edit has one file with the same name in three folders:
 
-- `edit-1.mp4` — **Smooth 4K Cinematic Zoom Edit** (`16:9` recommended; also powers the hero showreel preview)
-- `edit-2.mp4` — **Beat-Sync Vertical Reel / Short** (`9:16` or `16:9`)
-- `edit-3.mp4` — **Emotional Movie-Style Color & Depth** (`16:9`)
+- `work/` full video with sound, H.264 and AAC (720x1280 vertical, 1920x1080 wide)
+- `covers/` still image shown before the video plays (`.webp`)
+- `loops/` 6-second silent preview that plays when you point at the edit
 
-Once placed here, refresh `index.html`—the portfolio automatically swaps out the placeholders for live hover previews and fullscreen playback.
+To replace an edit, replace all three files and keep the names.
+GitHub does not accept files over 100 MB.
 
-## Recommended Web Export Specs
-- **Format:** `.mp4` (`H.264`, `yuv420p`)
-- **Resolution:** `1080p` (`1920×1080` or `1080×1920`) for fast loading
-- **Audio:** `AAC`, `48 kHz`, normalized around `-14 LUFS`
+Two more parts of the page:
+
+- `showreel` in the same three folders is the one-minute reel at the top
+- `cases/` holds the before and after stills
+
+Showreel music: "Commercial Music I Guess" by Seth_Makes_Sounds, CC0 1.0,
+https://freesound.org/people/Seth_Makes_Sounds/sounds/655513
